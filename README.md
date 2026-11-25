@@ -30,3 +30,13 @@ The two-person book is a versioned JSON record. Every mutation uses a conditiona
 ## Hosting
 
 This project uses the Sites Vinext/Cloudflare Worker starter and one D1 binding, `DB`. Sites applies the checked-in Drizzle migration at deployment. It cannot run on GitHub Pages alone because shared data needs a backend.
+
+## Firebase storage (prepared; activation requires a hosting secret)
+
+Project: `tiffs-starbook-pyh`. Enterprise native-mode database: `starbook`, Oregon (`us-west1`). The server uses Firestore REST document reads and conditional atomic writes because Cloudflare Workers require HTTP rather than a gRPC connection. The record is `starbooks/peter-and-tiff`; `stateJson` contains all awards, rewards, redemptions, request IDs, and notes. Additional fields expose balance, lifetime stars, event count, and update time in Firebase. A 900 KB guard prevents overflowing a Firestore document; a future archive/sharding change is needed if this two-person history reaches that size.
+
+Activation: set the server-only `FIREBASE_SERVICE_ACCOUNT_JSON` hosting secret and `STORAGE_BACKEND=firestore`, then redeploy. Without the flag the existing D1 backend remains active. No browser Firebase keys or account login are introduced. Firebase rules deny direct client access; the dedicated server service account uses the project's `roles/datastore.user` IAM role.
+
+On first activation, the server imports the current D1 state with an atomic create-if-absent operation. D1 is retained as a backup and marked migrated; future reads and writes go only to Firebase. Firebase failures are surfaced to the user instead of silently falling back to D1. Do not switch back to D1 after accepting Firebase writes without reconciling the data first.
+
+Validation: `node tests/firestore-integration.mjs` uses a short-lived token from the signed-in Google Cloud CLI, creates a uniquely named verification document, verifies persistence, duplicate-request handling and simultaneous redemptions, then removes the verification document. It does not modify the real starbook. Server private-key signing has not been tested with a real key; credential creation is pending explicit approval.

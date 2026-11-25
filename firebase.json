@@ -1,0 +1,1 @@
+{"firestore":{"database":"starbook","location":"us-west1","edition":"enterprise","rules":"firestore.rules","indexes":"firestore.indexes.json"}}
