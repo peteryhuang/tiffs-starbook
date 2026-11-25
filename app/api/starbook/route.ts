@@ -1,8 +1,8 @@
 import { env } from 'cloudflare:workers';
 // @ts-ignore plain JavaScript domain module
 import { initialState, transition } from '../../../lib/starbook.mjs';
-// @ts-ignore plain JavaScript sample fixture
-import { withSampleData } from '../../../lib/sample-data.mjs';
+// @ts-ignore plain JavaScript preview-data cleanup
+import { removeSampleData } from '../../../lib/sample-data.mjs';
 export const dynamic = 'force-dynamic';
 const json = (value: unknown, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
 async function context(request: Request) {
@@ -13,8 +13,8 @@ async function context(request: Request) {
   for (let attempt=0; attempt<8; attempt++) {
     row = (await db.prepare('SELECT version, data FROM starbook WHERE id=1').first<{version: number; data: string}>())!;
     state = JSON.parse(row.data);
-    if (state.sampleDataVersion === 1) break;
-    const next = withSampleData(state);
+    if (state.sampleDataVersion === 2) break;
+    const next = removeSampleData(state);
     const result = await db.prepare('UPDATE starbook SET data=?, version=version+1 WHERE id=1 AND version=?').bind(JSON.stringify(next), row.version).run();
     if (result.meta.changes === 1) { state = next; row = { version: row.version+1, data: JSON.stringify(next) }; break; }
     if (attempt===7) throw new Error('The book is busy. Please try again.');
