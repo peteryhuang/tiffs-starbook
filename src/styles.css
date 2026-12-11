@@ -10,14 +10,17 @@
 .jar-summary h2{font-size:1rem;font-weight:650;letter-spacing:0;color:#536451}
 .jar{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:300/340}
 .jar-glass{display:block;width:100%;height:100%}
-.jar-label{position:absolute;top:37%;left:22%;width:56%;min-height:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fffdf6;border:1px solid #e5decb;border-radius:10px;box-shadow:0 2px 3px #526b4b08;padding:10px 5px}
-.jar-label strong{font-family:'Manrope',sans-serif;font-weight:750;line-height:1.15;letter-spacing:-1px;color:#414d3f;max-width:100%;overflow-wrap:anywhere}
-.jar-label span{font-size:.875rem;color:#737466;line-height:1.4}
 .jar-total{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:240px;margin:6px auto 0;padding:14px 0;border-top:1px solid var(--line);font-size:.875rem;color:#737466}
 .jar-total strong{display:flex;align-items:center;gap:6px;color:#4a5845;overflow-wrap:anywhere}
 .jar-total svg{color:#b9953e;flex-shrink:0}
 .content{padding-bottom:32px}
 @media(max-width:650px){.jar-summary{padding:0 0 4px}.jar{width:250px}.jar-total{max-width:230px;margin-top:0;padding:10px 0}.layout{gap:18px}.content{padding-bottom:80px}}
-.jar-sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 1px #92702d26)}
-.jar-sticker-left{width:52px;height:52px;top:-24px;left:-22px;transform:rotate(-16deg)}
-.jar-sticker-right{width:36px;height:36px;bottom:-16px;right:-15px;transform:rotate(14deg)}
+/* Cartoon hanging tag; lightly tinted glass keeps the stars and count prominent. */
+.cartoon-jar{aspect-ratio:320/350}
+.jar-tag{position:absolute;top:27%;left:64%;width:36%;height:36%;transform:rotate(-12deg);transform-origin:50% 10%;filter:drop-shadow(0 2px 0 #64735a12)}
+.jar-tag-paper{position:absolute;inset:0;width:100%;height:100%}
+.jar-tag-count{position:absolute;inset:25% 9% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#455c3e}
+.jar-tag-count strong{font-family:'Manrope',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-1px;max-width:100%;overflow-wrap:anywhere}
+.jar-tag-count span{font-size:.8rem;font-weight:650;line-height:1.15}
+.jar-mascot{position:absolute;width:25%;height:auto;left:6%;bottom:8%;transform:rotate(-13deg);filter:drop-shadow(0 2px 0 #92702d12)}
+@media(max-width:650px){.cartoon-jar{width:270px;max-width:calc(100% - 16px)}}

@@ -10,24 +10,34 @@ const ideas=[{emoji:'🧋',title:'Your favorite drink',description:'One drink of
 const num=(n:number)=>n.toLocaleString();
 function StarSticker({className=''}:{className?:string}) {return <svg className={className} viewBox="0 0 180 180" aria-hidden="true"><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#fff" stroke="#fff" strokeWidth="18" strokeLinejoin="round"/><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#f9ca4f" stroke="#d39b23" strokeWidth="2.5" strokeLinejoin="round"/><path d="m88 27 18 37 28 4" fill="none" stroke="#ffe699" strokeWidth="5" strokeLinecap="round"/><ellipse cx="74" cy="88" rx="3.5" ry="5" fill="#725331"/><ellipse cx="106" cy="88" rx="3.5" ry="5" fill="#725331"/><path d="M81 103q9 9 18 0" fill="none" stroke="#725331" strokeWidth="3" strokeLinecap="round"/><ellipse cx="64" cy="100" rx="7" ry="4" fill="#efaa79"/><ellipse cx="116" cy="100" rx="7" ry="4" fill="#efaa79"/></svg>}
 function StarJar({balance,earned,loading}:{balance:number;earned:number;loading:boolean}) {
- const stars = Array.from({length:48},(_,i)=>({x:61+(i%6)*35+(Math.floor(i/6)%2)*7,y:289-Math.floor(i/6)*26+(i%3)*3,angle:(i*37)%60-30}));
+ // Fixed illustration: the tag is the source of truth, not the decorative fill.
+ const stars = [
+  [65,279,27,-20],[112,296,28,12],[163,289,32,-12],[212,292,28,22],[251,273,25,-8],
+  [47,236,24,15],[90,250,33,-10],[141,255,28,28],[188,249,31,-20],[235,238,33,12],
+  [66,199,31,-18],[114,211,29,10],[158,215,35,-15],[204,204,27,22],[257,205,23,-5],
+  [90,168,26,15],[138,181,30,-20],[180,165,29,12],[223,175,31,-12],
+  [57,298,23,12],[151,311,23,25],[208,318,21,-15],[112,273,22,-8]
+ ];
  const count=loading?'…':num(balance);
  return <section className="jar-summary" aria-label="Star balance">
   <h2>Tiff’s star jar</h2>
-  <div className="jar">
-   <svg className="jar-glass" viewBox="0 0 300 340" aria-hidden="true">
-    <defs><clipPath id="jar-interior"><path d="M78 68h144v14c0 14 38 22 38 47v152q0 29-29 29H69q-29 0-29-29V129c0-25 38-33 38-47Z"/></clipPath><linearGradient id="glass" x1="0" x2="1"><stop stopColor="#e4eee6" stopOpacity=".8"/><stop offset=".3" stopColor="#fff" stopOpacity=".65"/><stop offset=".7" stopColor="#fff" stopOpacity=".3"/><stop offset="1" stopColor="#dbe8de" stopOpacity=".8"/></linearGradient><linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e6d6af"/><stop offset="1" stopColor="#c9b483"/></linearGradient></defs>
-    <ellipse cx="150" cy="321" rx="111" ry="10" fill="#536b4e" opacity=".08"/>
-    <path d="M76 60h148v22c0 13 39 20 39 47v152q0 32-32 32H69q-32 0-32-32V129c0-27 39-34 39-47Z" fill="url(#glass)" stroke="#99afa2" strokeWidth="2.5"/>
-    <path d="M51 145v125q0 25 22 25" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round" opacity=".9"/>
-    <path d="M247 141v128" fill="none" stroke="#c3d3c7" strokeWidth="3" strokeLinecap="round" opacity=".7"/>
-    <g clipPath="url(#jar-interior)">{stars.map((star,i)=><g key={i} transform={`translate(${star.x} ${star.y}) rotate(${star.angle})`}><path d="m0-16 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill={i%3===0?'#efbb40':'#f7d36b'} stroke="#c49a3d" strokeWidth="1.2" strokeLinejoin="round"/></g>)}</g>
-    <path d="M51 145v125q0 25 22 25" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round" opacity=".65"/>
-    <rect x="67" y="38" width="166" height="29" rx="9" fill="url(#lid)" stroke="#ac976b" strokeWidth="2"/>
-    {Array.from({length:15},(_,i)=><path key={i} d={`M${80+i*10} 44v15`} stroke="#ac976b" strokeWidth="1.5" opacity=".5"/>)}
-    <path d="M78 76h144" stroke="#a9bcaf" strokeWidth="2"/>
+  <div className="jar cartoon-jar">
+   <svg className="jar-glass" viewBox="0 0 320 350" aria-hidden="true">
+    <defs><clipPath id="cartoon-jar-interior"><path d="M70 65H234V86C234 104 282 111 284 171L285 276Q285 326 242 329H75Q28 329 28 281V177C28 116 70 104 70 86Z"/></clipPath></defs>
+    <ellipse cx="157" cy="337" rx="117" ry="6" fill="#64735a" opacity=".07"/>
+    <path d="M70 65H234V86C234 104 282 111 284 171L285 276Q285 326 242 329H75Q28 329 28 281V177C28 116 70 104 70 86Z" fill="#bcdcc6" fillOpacity=".23" stroke="#718467" strokeWidth="4.5" strokeLinejoin="round"/>
+    <g clipPath="url(#cartoon-jar-interior)">{stars.map(([x,y,size,angle],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size/20})`}><path d="M0-19Q2-19 4-14L8-6 18-4Q23-3 19 1L11 9 13 19Q14 24 9 21L0 16-10 21Q-15 23-13 18L-11 8-19 1Q-23-3-18-4L-7-6-3-15Q-2-19 0-19Z" fill={i%3===0?'#f3c64f':i%3===1?'#ffda62':'#f8d16a'} stroke="#c49a3e" strokeWidth="2.3" strokeLinejoin="round"/></g>)}</g>
+    <path d="M70 117q-20 12-27 37m-2 17-1 10" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"/>
+    <path d="M73 82q78 12 160 0" fill="none" stroke="#718467" strokeWidth="4" strokeLinecap="round"/>
+    <path d="M62 40Q62 25 86 24Q152 18 222 24Q243 25 243 41V57Q243 68 224 70Q151 76 80 69Q61 67 62 55Z" fill="#efbc61" stroke="#718467" strokeWidth="4.5" strokeLinejoin="round"/>
+    <path d="M78 43q50 11 110 6m17-1 23-4" fill="none" stroke="#9c8648" strokeWidth="3.5" strokeLinecap="round"/>
+    <path d="M228 83q0 15 18 18q17 4 17 17" fill="none" stroke="#84956e" strokeWidth="6" strokeLinecap="round"/>
    </svg>
-   <div className="jar-label"><StarSticker className="jar-sticker jar-sticker-left"/><StarSticker className="jar-sticker jar-sticker-right"/><strong style={{fontSize:count.length>8?'1.4rem':count.length>5?'2rem':'3.25rem'}}>{count}</strong><span>Available stars</span></div>
+   <div className="jar-tag">
+    <svg className="jar-tag-paper" viewBox="0 0 120 144" preserveAspectRatio="none" aria-hidden="true"><path d="M43 5Q60-3 77 5L106 28Q115 35 115 48V126Q115 139 102 139H18Q5 139 5 126V48Q5 35 14 28Z" fill="#fff8e4" stroke="#718467" strokeWidth="4" strokeLinejoin="round"/><circle cx="60" cy="20" r="6" fill="#faf9f6" stroke="#718467" strokeWidth="3"/><path d="M54 0q-5 15 6 20q8 3 7-8" fill="none" stroke="#84956e" strokeWidth="5" strokeLinecap="round"/></svg>
+    <div className="jar-tag-count"><strong style={{fontSize:count.length>10?'.8rem':count.length>6?'1.1rem':count.length>3?'1.6rem':'2.7rem'}}>{count}</strong><span>Available<br/>stars</span></div>
+   </div>
+   <StarSticker className="jar-mascot"/>
   </div>
   <div className="jar-total"><span>Total earned</span><strong>{num(earned)} <Star size={15} aria-hidden="true"/></strong></div>
  </section>;
