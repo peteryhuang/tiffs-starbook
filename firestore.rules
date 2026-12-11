@@ -1,11 +1,28 @@
-// Starbooks hold stateJson, balance, lifetimeStars, eventCount, updatedAt.
-// All reads and writes go through the Sites server using its IAM service account.
-// Browser clients have no direct Firestore permissions.
+// Explicitly public, no-login shared book requested by its owner.
+// Only this existing document can be read/updated. Other documents, collection
+// queries, creation and deletion remain denied. URL roles are NOT authorization.
+// Schema: stateJson is the bounded legacy JSON payload; balance/lifetimeStars
+// and eventCount are integer summaries, updatedAt is a server timestamp.
+// Rules cannot parse stateJson: business validation is in the shared reducer.
+// This is an intentionally public editable book, NOT suitable for private data.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+    function validCounter(n) { return n is int && n >= 0 && n <= 9007199254740991; }
+    function isValidBook(d) {
+      return d.keys().hasAll(['stateJson','balance','lifetimeStars','eventCount','updatedAt'])
+        && d.keys().hasOnly(['stateJson','balance','lifetimeStars','eventCount','updatedAt'])
+        && d.stateJson is string && d.stateJson.size() > 0 && d.stateJson.size() <= 900000
+        && validCounter(d.balance) && validCounter(d.lifetimeStars)
+        && d.balance <= d.lifetimeStars
+        && d.eventCount is int && d.eventCount >= 0 && d.eventCount <= 100000
+        && d.updatedAt is timestamp && d.updatedAt == request.time;
     }
+    match /starbooks/peter-and-tiff {
+      allow get: if true;
+      allow update: if isValidBook(request.resource.data);
+      allow create, delete, list: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
