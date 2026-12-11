@@ -18,3 +18,6 @@
 .jar-total svg{color:#b9953e;flex-shrink:0}
 .content{padding-bottom:32px}
 @media(max-width:650px){.jar-summary{padding:0 0 4px}.jar{width:250px}.jar-total{max-width:230px;margin-top:0;padding:10px 0}.layout{gap:18px}.content{padding-bottom:80px}}
+.jar-sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 1px #92702d26)}
+.jar-sticker-left{width:52px;height:52px;top:-24px;left:-22px;transform:rotate(-16deg)}
+.jar-sticker-right{width:36px;height:36px;bottom:-16px;right:-15px;transform:rotate(14deg)}
