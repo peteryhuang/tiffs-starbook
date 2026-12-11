@@ -8,7 +8,7 @@ type Data={balance:number;earned:number;rewards:Reward[];events:Entry[];role:str
 const empty:Data={balance:0,earned:0,rewards:[],events:[],role:''};
 const ideas=[{emoji:'🧋',title:'Your favorite drink',description:'One drink of your choice.'},{emoji:'🍿',title:'You pick the movie',description:'Choose the movie and snacks.'},{emoji:'🧺',title:'A picnic for two',description:'A picnic for two.'},{emoji:'💆',title:'Time to unwind',description:'One massage.'}];
 const num=(n:number)=>n.toLocaleString();
-function StarSticker({className=''}:{className?:string}) {return <svg className={className} viewBox="0 0 180 180" aria-hidden="true"><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#fff" stroke="#fff" strokeWidth="18" strokeLinejoin="round"/><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#f9ca4f" stroke="#d39b23" strokeWidth="2.5" strokeLinejoin="round"/><path d="m88 27 18 37 28 4" fill="none" stroke="#ffe699" strokeWidth="5" strokeLinecap="round"/><ellipse cx="74" cy="88" rx="3.5" ry="5" fill="#725331"/><ellipse cx="106" cy="88" rx="3.5" ry="5" fill="#725331"/><path d="M81 103q9 9 18 0" fill="none" stroke="#725331" strokeWidth="3" strokeLinecap="round"/><ellipse cx="64" cy="100" rx="7" ry="4" fill="#efaa79"/><ellipse cx="116" cy="100" rx="7" ry="4" fill="#efaa79"/></svg>}
+function StarSticker({className=''}:{className?:string}) {return <svg className={className} viewBox="0 0 180 180" aria-hidden="true"><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#fff" stroke="#fff" strokeWidth="18" strokeLinejoin="round"/><path d="M90 13 113 59 164 66 127 102 136 154 90 130 44 154 53 102 16 66 67 59Z" fill="#ffda45" stroke="#d39b23" strokeWidth="2.5" strokeLinejoin="round"/><path d="m88 27 18 37 28 4" fill="none" stroke="#ffe699" strokeWidth="5" strokeLinecap="round"/><ellipse cx="74" cy="88" rx="3.5" ry="5" fill="#725331"/><ellipse cx="106" cy="88" rx="3.5" ry="5" fill="#725331"/><path d="M81 103q9 9 18 0" fill="none" stroke="#725331" strokeWidth="3" strokeLinecap="round"/><ellipse cx="64" cy="100" rx="7" ry="4" fill="#efaa79"/><ellipse cx="116" cy="100" rx="7" ry="4" fill="#efaa79"/></svg>}
 function StarJar({balance,earned,loading}:{balance:number;earned:number;loading:boolean}) {
  // Fixed illustration: the tag is the source of truth, not the decorative fill.
  const stars = [
@@ -22,11 +22,11 @@ function StarJar({balance,earned,loading}:{balance:number;earned:number;loading:
  return <section className="jar-summary" aria-label="Star balance">
   <h2>Tiff’s star jar</h2>
   <div className="jar cartoon-jar">
-   <svg className="jar-glass" viewBox="0 0 320 350" aria-hidden="true">
+   <svg className="jar-glass" viewBox="0 0 320 350" preserveAspectRatio="none" aria-hidden="true">
     <defs><clipPath id="cartoon-jar-interior"><path d="M70 65H234V86C234 104 282 111 284 171L285 276Q285 326 242 329H75Q28 329 28 281V177C28 116 70 104 70 86Z"/></clipPath></defs>
     <ellipse cx="157" cy="337" rx="117" ry="6" fill="#64735a" opacity=".07"/>
     <path d="M70 65H234V86C234 104 282 111 284 171L285 276Q285 326 242 329H75Q28 329 28 281V177C28 116 70 104 70 86Z" fill="#bcdcc6" fillOpacity=".23" stroke="#718467" strokeWidth="4.5" strokeLinejoin="round"/>
-    <g clipPath="url(#cartoon-jar-interior)">{stars.map(([x,y,size,angle],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size/20})`}><path d="M0-19Q2-19 4-14L8-6 18-4Q23-3 19 1L11 9 13 19Q14 24 9 21L0 16-10 21Q-15 23-13 18L-11 8-19 1Q-23-3-18-4L-7-6-3-15Q-2-19 0-19Z" fill={i%3===0?'#f3c64f':i%3===1?'#ffda62':'#f8d16a'} stroke="#c49a3e" strokeWidth="2.3" strokeLinejoin="round"/></g>)}</g>
+    <g clipPath="url(#cartoon-jar-interior)">{stars.map(([x,y,size,angle],i)=><g key={i} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size/20})`}><path d="M0-19Q2-19 4-14L8-6 18-4Q23-3 19 1L11 9 13 19Q14 24 9 21L0 16-10 21Q-15 23-13 18L-11 8-19 1Q-23-3-18-4L-7-6-3-15Q-2-19 0-19Z" fill="#ffda45" stroke="#c79522" strokeWidth="2.3" strokeLinejoin="round"/></g>)}</g>
     <path d="M70 117q-20 12-27 37m-2 17-1 10" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"/>
     <path d="M73 82q78 12 160 0" fill="none" stroke="#718467" strokeWidth="4" strokeLinecap="round"/>
     <path d="M62 40Q62 25 86 24Q152 18 222 24Q243 25 243 41V57Q243 68 224 70Q151 76 80 69Q61 67 62 55Z" fill="#efbc61" stroke="#718467" strokeWidth="4.5" strokeLinejoin="round"/>

@@ -16,11 +16,11 @@
 .content{padding-bottom:32px}
 @media(max-width:650px){.jar-summary{padding:0 0 4px}.jar{width:250px}.jar-total{max-width:230px;margin-top:0;padding:10px 0}.layout{gap:18px}.content{padding-bottom:80px}}
 /* Cartoon hanging tag; lightly tinted glass keeps the stars and count prominent. */
-.cartoon-jar{aspect-ratio:320/350}
+.cartoon-jar{width:min(100%,330px);aspect-ratio:360/350}
 .jar-tag{position:absolute;top:27%;left:64%;width:36%;height:36%;transform:rotate(-12deg);transform-origin:50% 10%;filter:drop-shadow(0 2px 0 #64735a12)}
 .jar-tag-paper{position:absolute;inset:0;width:100%;height:100%}
 .jar-tag-count{position:absolute;inset:25% 9% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#455c3e}
 .jar-tag-count strong{font-family:'Manrope',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-1px;max-width:100%;overflow-wrap:anywhere}
 .jar-tag-count span{font-size:.8rem;font-weight:650;line-height:1.15}
 .jar-mascot{position:absolute;width:25%;height:auto;left:6%;bottom:8%;transform:rotate(-13deg);filter:drop-shadow(0 2px 0 #92702d12)}
-@media(max-width:650px){.cartoon-jar{width:270px;max-width:calc(100% - 16px)}}
+@media(max-width:650px){.cartoon-jar{width:310px;max-width:calc(100% - 24px)}}
